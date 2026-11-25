@@ -1,0 +1,12 @@
+{
+  "name": "crestview-school-portal",
+  "version": "0.4.0",
+  "private": true,
+  "description": "School Management Portal (Nursery to SS3) - Phase 1 foundation + Phase 2 students & admissions",
+  "engines": { "node": ">=22.5" },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server.js",
+    "seed": "node --disable-warning=ExperimentalWarning src/seed.js --reset",
+    "test": "node --disable-warning=ExperimentalWarning --test test/portal.test.js test/phase3.test.js test/phase3b.test.js test/phase4.test.js"
+  }
+}

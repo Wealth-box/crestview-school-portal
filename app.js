@@ -8,7 +8,7 @@ const fmtTs = t => t ? new Date(t).toLocaleString('en-NG', { dateStyle: 'medium'
 async function api(method, url, body) {
   const r = await fetch(url, { method, headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': st.csrf }, body: body ? JSON.stringify(body) : undefined });
   const d = await r.json().catch(() => ({}));
-  if (!r.ok) { if (r.status === 401 && url !== '/api/login') { st.me = null; boot(); } throw new Error(d.error || 'Request failed.'); }
+  if (!r.ok) { if (r.status === 401 && url !== '/api/login' && url !== '/api/me') { st.me = null; boot(); } throw new Error(d.error || 'Request failed.'); }
   return d;
 }
 const toast = m => { const t = $('#toast'); t.textContent = m; t.style.display = 'block'; clearTimeout(toast.t); toast.t = setTimeout(() => t.style.display = 'none', 2800); };
